@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="main-card p-4 bg-white rounded-3 shadow-sm">
+    <h1 class="mb-3">Лабораторная работа №3</h1>
+    <p class="lead mb-4">Веб-приложение на Flask с авторизацией, сессиями и закрытой страницей.</p>
+
+    {% if current_user.is_authenticated %}
+        <div class="alert alert-success mb-4">
+            Вход выполнен успешно. Добро пожаловать, {{ current_user.username }}.
+        </div>
+    {% else %}
+        <div class="alert alert-secondary mb-4">
+            Вы не вошли в систему. Для доступа к секретной странице нужно пройти авторизацию.
+        </div>
+    {% endif %}
+
+    <div class="row g-3">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm lab-card">
+                <div class="card-body">
+                    <h5 class="card-title">Счётчик посещений</h5>
+                    <p class="card-text">Страница считает количество посещений с помощью объекта <code>session</code>.</p>
+                    <a href="{{ url_for('counter') }}" class="btn btn-outline-primary">Открыть</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm lab-card">
+                <div class="card-body">
+                    <h5 class="card-title">Вход</h5>
+                    <p class="card-text">Форма проверяет логин и пароль пользователя <code>user / qwerty</code>.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-outline-primary">Открыть</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm lab-card">
+                <div class="card-body">
+                    <h5 class="card-title">Секретная страница</h5>
+                    <p class="card-text">Страница доступна только после успешной аутентификации.</p>
+                    <a href="{{ url_for('secret') }}" class="btn btn-outline-primary">Открыть</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

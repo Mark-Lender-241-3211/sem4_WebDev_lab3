@@ -1,0 +1,13 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="card shadow-sm page-card">
+    <div class="card-body p-4">
+        <h1 class="h3 mb-3">Счётчик посещений</h1>
+        <p class="mb-3">Эта страница использует объект <code>session</code>, чтобы запоминать число посещений.</p>
+        <div class="counter-box">
+            Вы посетили эту страницу <strong>{{ visits }}</strong> раз(а) в рамках текущей сессии.
+        </div>
+    </div>
+</div>
+{% endblock %}
